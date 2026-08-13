@@ -3,6 +3,7 @@ import Select from 'react-select'
 import Slider from "rc-slider";
 import "rc-slider/assets/index.css";
 import { useSearchParams } from 'react-router-dom';
+import { filterContext } from '../context/filterContext';
 
 const HomepgCTA = () => {
     
@@ -44,11 +45,13 @@ const HomepgCTA = () => {
         ]
     };
 
-
-    const [selectedCity, setSelectedCity] = useState(null);
-    const [selectedArea, setSelectedArea] = useState(null);
-    const [budget, setBudget] = useState(1000000);
-    
+    const{
+        selectedCity,setSelectedCity,
+        selectedArea,setSelectedArea,
+        selectedPropertyType,setSelectedPropertyType,
+        budget,setBudget
+    } = useContext(filterContext);
+        
     const areaOptions = selectedCity ? areas[selectedCity.value] : [];
 
     return (
@@ -67,7 +70,7 @@ const HomepgCTA = () => {
             </div>
             <div>
                 <label>Select Type:</label>
-                <Select options={propertyTypes} />
+                <Select options={propertyTypes} value={selectedPropertyType} onChange={(type)=>setSelectedPropertyType(type)} />
             </div>
             <div className='w-full'>
                 <label>Budget:₹{budget.toLocaleString("en-IN")}</label>
