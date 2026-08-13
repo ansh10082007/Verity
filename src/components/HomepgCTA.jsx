@@ -4,8 +4,11 @@ import Slider from "rc-slider";
 import "rc-slider/assets/index.css";
 import { useSearchParams } from 'react-router-dom';
 import { filterContext } from '../context/filterContext';
+import { useNavigate } from 'react-router-dom';
 
 const HomepgCTA = () => {
+
+    const navigate = useNavigate();
     
     const cities = [
         { value: "mumbai", label: "Mumbai" },
@@ -80,7 +83,7 @@ const HomepgCTA = () => {
                     <span>₹5Cr</span>
                 </div>
             </div>
-            <span><button className='text-black bg-blue-300'>Search</button></span>
+            <span><button className='text-black bg-blue-300' onClick={()=>{navigate("/search/buildings")}}>Search</button></span>
         </div>
     )
 }
